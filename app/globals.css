@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #F8F5EF;
+  --color-terracotta: #D65C3B;
+  --color-terracotta-dark: #B84A2C;
+  --color-charcoal: #24201D;
+  --color-beige: #E9DFD1;
+  --color-peach: #F5DFD0;
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
+body { background: var(--color-cream); color: var(--color-charcoal); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+
+:focus-visible { outline: 3px solid var(--color-terracotta); outline-offset: 3px; border-radius: 6px; }
+
+/* Subtle grid texture used behind the hero */
+.grid-texture {
+  background-image:
+    linear-gradient(to right, rgb(214 92 59 / 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(214 92 59 / 0.09) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
+}
+
+/* Scroll reveal */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+.reveal.is-visible { opacity: 1; transform: none; }
+
+/* Hero entrance */
+@keyframes rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+.animate-rise { animation: rise .8s cubic-bezier(.2,.7,.2,1) both; }
+
+@keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+.animate-float { animation: float 5s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1; transform: none; }
+}
