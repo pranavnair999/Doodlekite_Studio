@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Mail, MessageCircle } from "lucide-react";
+import { Mail, MessageCircle, Send } from "lucide-react";
 import { siteConfig } from "@/lib/config";
 import { whatsappLink, defaultWhatsAppMessage } from "@/lib/whatsapp";
 
@@ -36,8 +36,13 @@ export default function Footer() {
         <div>
           <h2 className={h}>Contact</h2>
           <ul className="space-y-3">
-            <li><a href={`mailto:${siteConfig.email}`} className={`${a} inline-flex items-center gap-2`}><Mail size={16} /> {siteConfig.email}</a></li>
-            <li><a href={whatsappLink(defaultWhatsAppMessage)} target="_blank" rel="noopener noreferrer" className={`${a} inline-flex items-center gap-2`}><MessageCircle size={16} /> WhatsApp: {siteConfig.whatsappNumber}</a></li>
+            <li>
+              <a href={whatsappLink(defaultWhatsAppMessage)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-4 py-2 text-sm font-semibold text-white transition hover:-translate-y-0.5">
+                <MessageCircle size={16} /> Chat on WhatsApp
+              </a>
+            </li>
+            <li><Link href="/get-started" className={`${a} inline-flex items-center gap-2`}><Send size={16} /> Send an enquiry</Link></li>
+            <li><a href={`mailto:${siteConfig.email}`} className={`${a} inline-flex items-center gap-2`}><Mail size={16} /> Email us</a></li>
           </ul>
         </div>
       </div>
