@@ -20,9 +20,9 @@ export const siteConfig = {
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://your-site.vercel.app",
 
   // 👇 Replace these placeholders with your real details
-  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "YOUR_EMAIL@example.com",
+  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "doodlekite.studio@gmail.com",
   // Country code + number, digits only. Example (India): 919876543210
-  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "YOUR_WHATSAPP_NUMBER",
+  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "918693831820",
 
   // Formspree form ID – see README ("Make the enquiry form send emails")
   formspreeId: process.env.NEXT_PUBLIC_FORMSPREE_ID || "",
@@ -76,3 +76,24 @@ export const pricing = [
   { icon: "calendar", title: "Event Posters", description: "Fest, workshop and event posters with real visual punch.", price: "₹XXX" },
   { icon: "pen", title: "Custom Design Requests", description: "Something different? Tell us and we'll scope it together.", price: "" },
 ] as const;
+
+/** Country codes for the phone field in the enquiry form (first one is the default). */
+export const countryCodes = [
+  { label: "IN +91", code: "+91" },
+  { label: "US/CA +1", code: "+1" },
+  { label: "UK +44", code: "+44" },
+  { label: "UAE +971", code: "+971" },
+  { label: "SA +966", code: "+966" },
+  { label: "QA +974", code: "+974" },
+  { label: "OM +968", code: "+968" },
+  { label: "KW +965", code: "+965" },
+  { label: "SG +65", code: "+65" },
+  { label: "AU +61", code: "+61" },
+  { label: "NZ +64", code: "+64" },
+  { label: "DE +49", code: "+49" },
+  { label: "FR +33", code: "+33" },
+  { label: "NP +977", code: "+977" },
+  { label: "LK +94", code: "+94" },
+  { label: "BD +880", code: "+880" },
+  { label: "PK +92", code: "+92" },
+];
