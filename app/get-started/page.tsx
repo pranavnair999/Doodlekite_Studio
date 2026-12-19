@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Clock, MessageCircle, PencilRuler } from "lucide-react";
+import { Clock, Mail, MessageCircle, PencilRuler } from "lucide-react";
 import ContactForm from "@/components/ContactForm";
 import { whatsappLink } from "@/lib/whatsapp";
 import { siteConfig } from "@/lib/config";
@@ -28,9 +28,14 @@ export default function GetStartedPage() {
               </li>
             ))}
           </ul>
-          <a href={whatsappLink("Hi DoodleKite Studio! I'd like to start a design project.")} target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 font-semibold text-white transition hover:-translate-y-0.5">
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a href={whatsappLink("Hi DoodleKite Studio! I'd like to start a design project.")} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 font-semibold text-white transition hover:-translate-y-0.5">
             <MessageCircle size={20} /> Prefer WhatsApp? Chat with us
           </a>
+            <a href={`mailto:${siteConfig.email}?subject=Design%20enquiry`} className="inline-flex items-center gap-2 rounded-full border-2 border-charcoal/20 px-6 py-3 font-semibold transition hover:-translate-y-0.5 hover:border-terracotta hover:text-terracotta-dark">
+              <Mail size={20} /> Send an Email
+            </a>
+          </div>
         </div>
         <ContactForm />
       </div>

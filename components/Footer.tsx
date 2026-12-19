@@ -42,7 +42,11 @@ export default function Footer() {
               </a>
             </li>
             <li><Link href="/get-started" className={`${a} inline-flex items-center gap-2`}><Send size={16} /> Send an enquiry</Link></li>
-            <li><a href={`mailto:${siteConfig.email}`} className={`${a} inline-flex items-center gap-2`}><Mail size={16} /> Email us</a></li>
+            <li>
+              <a href={`mailto:${siteConfig.email}?subject=Design%20enquiry`} className="inline-flex items-center gap-2 rounded-full border border-cream/40 px-4 py-2 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-white hover:text-charcoal">
+                <Mail size={16} /> Send an Email
+              </a>
+            </li>
           </ul>
         </div>
       </div>
