@@ -63,17 +63,17 @@ export const designOptions = [
 ];
 
 /**
- * PRICING – placeholder amounts only. Replace `price` with your real
- * rates (e.g. "₹499"). Set `price` to "" to show "Ask for a quote".
+ * PRICING – edit the `price` of any item (e.g. "₹149").
+ * Set `price` to "" to show "Ask for a quote".
  */
 export const pricingCurrencyNote = "Pricing depends on design complexity and project requirements.";
 
 export const pricing = [
-  { icon: "megaphone", title: "Promotional Posters", description: "Offers, launches and announcements that stop the scroll.", price: "₹XXX" },
-  { icon: "file", title: "Menu & Price-List Designs", description: "Clear, good-looking menus and service lists, ready to print.", price: "₹XXX" },
-  { icon: "phone", title: "Social Media Creatives", description: "Posts and stories sized for Instagram and WhatsApp status.", price: "₹XXX" },
-  { icon: "book", title: "Product Catalogues", description: "Multi-item catalogues that show off your range.", price: "₹XXX" },
-  { icon: "calendar", title: "Event Posters", description: "Fest, workshop and event posters with real visual punch.", price: "₹XXX" },
+  { icon: "megaphone", title: "Promotional Posters", description: "Offers, launches and announcements that stop the scroll.", price: "₹149" },
+  { icon: "file", title: "Menu & Price-List Designs", description: "Clear, good-looking menus and service lists, ready to print.", price: "₹199" },
+  { icon: "phone", title: "Social Media Creatives", description: "Posts and stories sized for Instagram and WhatsApp status.", price: "₹99" },
+  { icon: "book", title: "Product Catalogues", description: "Multi-item catalogues that show off your range.", price: "₹299" },
+  { icon: "calendar", title: "Event Posters", description: "Fest, workshop and event posters with real visual punch.", price: "₹199" },
   { icon: "pen", title: "Custom Design Requests", description: "Something different? Tell us and we'll scope it together.", price: "" },
 ] as const;
 
