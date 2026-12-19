@@ -2,10 +2,10 @@
 
 import { useRef, useState, type FormEvent } from "react";
 import { CheckCircle2, Loader2, MessageCircle, TriangleAlert } from "lucide-react";
-import { businessTypes, designOptions, siteConfig } from "@/lib/config";
+import { businessTypes, countryCodes, designOptions, siteConfig } from "@/lib/config";
 import { whatsappLink } from "@/lib/whatsapp";
 
-type Values = { name: string; business: string; email: string; whatsapp: string; businessType: string; services: string[]; requirements: string; date: string };
+type Values = { name: string; business: string; email: string; countryCode: string; whatsapp: string; businessType: string; services: string[]; requirements: string; date: string };
 type Errors = Partial<Record<keyof Values, string>>;
 type Status = "idle" | "sending" | "sent" | "whatsapp" | "error";
 
@@ -17,24 +17,30 @@ function validate(v: Values): Errors {
   if (v.business.trim().length < 2) e.business = "Please enter your business name.";
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email.trim())) e.email = "Please enter a valid email address.";
   const digits = v.whatsapp.replace(/\D/g, "");
-  if (digits.length < 10 || digits.length > 15) e.whatsapp = "Enter a WhatsApp number with 10–15 digits.";
+  if (v.whatsapp.trim() && (digits.length < 6 || digits.length > 14)) e.whatsapp = "Enter a valid number (digits only, without the country code) or leave it empty.";
   if (!v.businessType) e.businessType = "Please choose your business type.";
   if (v.services.length === 0) e.services = "Select at least one design.";
-  if (v.requirements.trim().length < 10) e.requirements = "Please describe what you need (at least 10 characters).";
   return e;
 }
 
+function fullPhone(v: Values) {
+  const n = v.whatsapp.trim();
+  return n ? `${v.countryCode} ${n}` : "";
+}
+
 function buildMessage(v: Values) {
+  const phone = fullPhone(v);
   return [
     "Hi DoodleKite Studio! I'd like to start a design project.",
     "",
     `Name: ${v.name}`,
     `Business: ${v.business} (${v.businessType || "type not selected"})`,
     `Design needed: ${v.services.length ? v.services.join(", ") : "not selected yet"}`,
-    `Requirements: ${v.requirements || "-"}`,
+    v.requirements.trim() ? `Requirements: ${v.requirements.trim()}` : "",
     v.date ? `Preferred delivery date: ${v.date}` : "",
-    `My WhatsApp: ${v.whatsapp}`,
-  ].filter((l, i, a) => l !== "" || (i > 0 && a[i - 1] !== "")).join("\n");
+    v.email.trim() ? `Email: ${v.email.trim()}` : "",
+    phone ? `Phone: ${phone}` : "",
+  ].filter((line, i) => i === 1 || line !== "").join("\n");
 }
 
 const field = "mt-1.5 w-full rounded-xl border border-beige bg-white px-4 py-3 text-base outline-none transition placeholder:text-charcoal/40 focus:border-terracotta focus:ring-4 focus:ring-terracotta/15";
@@ -49,7 +55,7 @@ export default function ContactForm() {
   function read(): Values {
     const f = new FormData(formRef.current!);
     const s = (k: string) => String(f.get(k) ?? "");
-    return { name: s("name"), business: s("business"), email: s("email"), whatsapp: s("whatsapp"), businessType: s("businessType"), services: f.getAll("services").map(String), requirements: s("requirements"), date: s("date") };
+    return { name: s("name"), business: s("business"), email: s("email"), countryCode: s("countryCode"), whatsapp: s("whatsapp"), businessType: s("businessType"), services: f.getAll("services").map(String), requirements: s("requirements"), date: s("date") };
   }
 
   async function onSubmit(ev: FormEvent<HTMLFormElement>) {
@@ -76,8 +82,8 @@ export default function ContactForm() {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
-          name: v.name, business: v.business, email: v.email, whatsapp: v.whatsapp, businessType: v.businessType,
-          designsRequired: v.services.join(", "), requirements: v.requirements, preferredDeliveryDate: v.date || "Not specified",
+          name: v.name, business: v.business, email: v.email, phone: fullPhone(v) || "Not provided", businessType: v.businessType,
+          designsRequired: v.services.join(", "), requirements: v.requirements.trim() || "Not provided", preferredDeliveryDate: v.date || "Not specified",
           _gotcha: new FormData(formRef.current!).get("_gotcha") ?? "",
         }),
       });
@@ -121,7 +127,16 @@ export default function ContactForm() {
         <div><label htmlFor="name" className={label}>Your Name</label><input id="name" name="name" autoComplete="name" className={field} {...a11y("name")} />{err("name")}</div>
         <div><label htmlFor="business" className={label}>Business Name</label><input id="business" name="business" autoComplete="organization" className={field} {...a11y("business")} />{err("business")}</div>
         <div><label htmlFor="email" className={label}>Email Address</label><input id="email" name="email" type="email" autoComplete="email" className={field} {...a11y("email")} />{err("email")}</div>
-        <div><label htmlFor="whatsapp" className={label}>WhatsApp Number</label><input id="whatsapp" name="whatsapp" type="tel" autoComplete="tel" placeholder="e.g. +91 98765 43210" className={field} {...a11y("whatsapp")} />{err("whatsapp")}</div>
+        <div>
+          <label htmlFor="whatsapp" className={label}>WhatsApp / Phone Number <span className="font-normal text-charcoal/60">(optional)</span></label>
+          <div className="mt-1.5 flex gap-2">
+            <select name="countryCode" aria-label="Country code" defaultValue={countryCodes[0].code} className="w-[7.5rem] shrink-0 rounded-xl border border-beige bg-white px-3 py-3 text-base outline-none transition focus:border-terracotta focus:ring-4 focus:ring-terracotta/15">
+              {countryCodes.map((c) => <option key={c.label} value={c.code}>{c.label}</option>)}
+            </select>
+            <input id="whatsapp" name="whatsapp" type="tel" inputMode="tel" autoComplete="tel-national" placeholder="98765 43210" className="w-full min-w-0 rounded-xl border border-beige bg-white px-4 py-3 text-base outline-none transition placeholder:text-charcoal/40 focus:border-terracotta focus:ring-4 focus:ring-terracotta/15" {...a11y("whatsapp")} />
+          </div>
+          {err("whatsapp")}
+        </div>
       </div>
 
       <div className="mt-5">
@@ -146,7 +161,7 @@ export default function ContactForm() {
       </fieldset>
 
       <div className="mt-5">
-        <label htmlFor="requirements" className={label}>Describe Your Requirements</label>
+        <label htmlFor="requirements" className={label}>Describe Your Requirements <span className="font-normal text-charcoal/60">(optional)</span></label>
         <textarea id="requirements" name="requirements" rows={5} placeholder="e.g. Weekend special: 20% off all coffees. Need an Instagram post and a printed poster." className={field} {...a11y("requirements")} />
         {err("requirements")}
       </div>
