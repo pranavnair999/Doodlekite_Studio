@@ -1,55 +1,83 @@
-# DoodleKite Studio website
+# DoodleKite Studio
 
-Next.js (App Router) + TypeScript + Tailwind CSS. Pages: **Home** (`/`, with Who We Serve, Pricing and How It Works), **Work Portfolio** (`/portfolio`) and **Get Started** (`/get-started`).
+A clean, responsive website built for **DoodleKite Studio**, a freelance graphic design studio that works with local businesses, small brands and college events.
 
-## 1. Run it on your computer
-1. Install **Node.js LTS** from https://nodejs.org (version 20 or newer). Check with `node -v` in a terminal.
-2. Open this folder in **VS Code** (File > Open Folder), then open the terminal (Terminal > New Terminal).
-3. Run `npm install` (first time only), then `npm run dev`.
-4. Open http://localhost:3000. Changes you save appear instantly. Stop the server with `Ctrl + C`.
-5. Before publishing, check the production build: `npm run build` (it should finish with no errors).
+The goal was simple: give the studio a friendly online home where visitors can see the work, understand the services and get in touch in a couple of taps.
 
-## 2. Put in your details (all in `lib/config.ts`)
-- `whatsappNumber`: country code + number, digits only (India example: `919876543210`).
-- `email`, `url`, and the `pricing` list (replace every `₹XXX`).
-- You can also set these with environment variables (see `.env.example`), which is the easiest way on Vercel.
+**Live site:** https://doodlekite-studio.vercel.app/
 
-## 3. Make the enquiry form send you emails (Formspree)
-1. Create a free account at https://formspree.io and click **New Form**.
-2. Copy your form ID (the part after `/f/` in the form URL).
-3. Locally: copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_FORMSPREE_ID=yourID`. Restart `npm run dev`.
-4. On Vercel: add `NEXT_PUBLIC_FORMSPREE_ID` under Settings > Environment Variables, then redeploy.
+---
 
-Until this is set, the Submit button opens WhatsApp with the enquiry pre-filled. It never shows a fake "sent" message.
+## What the site does
 
-## 4. Replace images
-- Logo: `public/images/logo.png`. Browser tab icon: `app/icon.png`.
-- Portfolio images: `public/images/portfolio/`. Replace a file (same name) or edit `lib/portfolio.ts`. Add `width` and `height` to match your image.
+- **Home**: a quick introduction to the studio, the services offered and a clear call to action.
+- **Portfolio** (`/portfolio`): a gallery of past design work.
+- **Get Started** (`/get-started`): how the process works, service pricing and ways to reach out.
+- **Easy contact**: "Chat on WhatsApp" and "Send an Email" buttons, so visitors can reach the studio from any page without a form.
+- **Mobile first**: designed to look good on phones, since most visitors from social media will open it there.
 
-## 5. Push to GitHub
-1. Create a free account at https://github.com, click **New repository**, name it `doodlekite-studio`, leave it empty (no README), click Create.
-2. In the VS Code terminal, run (first time only: `git config --global user.name "Your Name"` and `git config --global user.email "you@example.com"`):
+## Design choices
+
+| | |
+|---|---|
+| **Colours** | Cream `#F8F5EF`, Terracotta `#D65C3B`, Charcoal `#24201D` |
+| **Typography** | Poppins |
+| **Feel** | Warm, simple and uncluttered, with the work doing the talking |
+
+## Built with
+
+- [Next.js](https://nextjs.org/) (React framework)
+- [TypeScript](https://www.typescriptlang.org/)
+- [Tailwind CSS](https://tailwindcss.com/)
+- [Vercel](https://vercel.com/) for hosting
+
+## Concepts practised in this project
+
+This build was also a chance to revisit and sharpen some web development fundamentals:
+
+- **Component-based UI**: breaking pages into small, reusable React components (buttons, cards, sections).
+- **File-based routing**: how Next.js turns folders inside `app/` into pages like `/portfolio` and `/get-started`.
+- **Utility-first styling**: building layouts with Tailwind classes instead of writing separate CSS files.
+- **Responsive design**: using breakpoints so the layout adapts from phone to desktop.
+- **TypeScript basics**: adding types to props and components to catch mistakes early.
+- **Design tokens**: keeping brand colours and fonts consistent across the whole site.
+- **Deep links**: building WhatsApp (`wa.me`) and `mailto:` links for one-tap contact.
+- **Git and GitHub workflow**: committing changes, pushing to a remote repository and keeping history tidy.
+- **Continuous deployment**: connecting a GitHub repo to Vercel so every push goes live automatically.
+
+## Run it locally
+
+You'll need [Node.js](https://nodejs.org/) (version 18 or later) installed.
+
+```bash
+# 1. Clone the repository
+git clone https://github.com/pranavnair999/Doodlekite_Studio.git
+
+# 2. Go into the project folder
+cd Doodlekite_Studio
+
+# 3. Install dependencies
+npm install
+
+# 4. Start the development server
+npm run dev
 ```
-git init
-git add .
-git commit -m "First version of DoodleKite Studio"
-git branch -M main
-git remote add origin https://github.com/YOUR-USERNAME/doodlekite-studio.git
-git push -u origin main
+
+Then open [http://localhost:3000](http://localhost:3000) in your browser.
+
+To check that a production build works:
+
+```bash
+npm run build
+npm start
 ```
 
-## 6. Deploy on Vercel
-1. Sign up at https://vercel.com using **Continue with GitHub**.
-2. Click **Add New > Project**, find `doodlekite-studio`, click **Import**.
-3. Leave the settings as they are (Vercel detects Next.js). Open **Environment Variables** and add the names from `.env.example`.
-4. Click **Deploy**. In about a minute you get a live link like `doodlekite-studio.vercel.app`.
-5. Custom domain later: Project > Settings > Domains.
+## Project structure
 
-## 7. Update the site later
-Edit in VS Code, then:
 ```
-git add .
-git commit -m "Describe your change"
-git push
+app/            Pages and layouts (Home, portfolio, get-started)
+components/     Reusable UI pieces
+public/         Images and static assets
 ```
-Vercel redeploys automatically after every push.
+
+Thanks for visiting. Feedback and suggestions are always welcome.
