@@ -1,7 +1,6 @@
 # DoodleKite Studio
 
 A clean, responsive website built for **DoodleKite Studio**, a freelance graphic design studio that works with local businesses, small brands and college events.
-
 The goal was simple: give the studio a friendly online home where visitors can see the work, understand the services and get in touch in a couple of taps.
 
 **Live site:** https://doodlekite-studio.vercel.app/
